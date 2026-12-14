@@ -2294,14 +2294,10 @@ pre, pre code { direction: ltr; text-align: left; }
 <section id="כתיבת-הדוח-quarto-או-jupyter" class="level2" dir="rtl">
 <h2 class="anchored" data-anchor-id="כתיבת-הדוח-quarto-או-jupyter">כתיבת הדוח: Quarto או Jupyter</h2>
 <ul>
-<li><p>הדוח הוא מסמך אחד שמכיל גם את הטקסט וגם את כל הקוד. אין קובץ קוד נפרד.</p></li>
-<li><p>הדוח צריך לרוץ מתחילתו ועד סופו על קובץ הנתונים המקורי, כשהוא נמצא באותה תיקייה, ללא עריכה ידנית של הקובץ. כל שלבי הניקוי וההכנה של הנתונים צריכים להופיע בקוד.</p></li>
-<li><p>מספרים שמופיעים בטקסט (גודל מדגם, מקדמים, ערכי p וכו׳) יש לשלוף ישירות מהקוד ולא להקליד ידנית. למשל, אם בתא קוד הוגדר <code>n = len(df)</code>, כותבים בטקסט, במקום המספר:</p>
-<pre><code>Python:  `{python} n`
-R:       `r n`</code></pre>
-<p>שימו לב: ב-Jupyter תראו את הקוד, ואת המספר תראו רק בקובץ ה-HTML. <em>(עודכן 14.12)</em></p></li>
-<li><p>הקוד מוסתר בדוח כברירת מחדל ונפתח בלחיצה. אין צורך לצרף נספח עם פלטים מלאים, אבל אפשר להוסיף נספח “פלטים נוספים”.</p></li>
-<li><p>מומלץ לעבוד בתיקייה ששמה באנגלית (למשל <code>C:\nanas\project</code>), כדי להימנע מתקלות בהרצה.</p></li>
+<li>הדוח הוא מסמך אחד שמכיל גם את הטקסט וגם את כל הקוד. אין קובץ קוד נפרד.</li>
+<li>הדוח צריך לרוץ מתחילתו ועד סופו על קובץ הנתונים המקורי, כשהוא נמצא באותה תיקייה, ללא עריכה ידנית של הקובץ. כל שלבי הניקוי וההכנה של הנתונים צריכים להופיע בקוד.</li>
+<li>הקוד מוסתר בדוח כברירת מחדל ונפתח בלחיצה. אין צורך לצרף נספח עם פלטים מלאים, אבל אפשר להוסיף נספח “פלטים נוספים”.</li>
+<li>מומלץ לעבוד בתיקייה ששמה באנגלית (למשל <code>C:\nanas\project</code>), כדי להימנע מתקלות בהרצה.</li>
 </ul>
 </section>
 <section id="שימוש-בכלי-ai" class="level2" dir="rtl">
@@ -2401,29 +2397,29 @@ R:       `r n`</code></pre>
 <div id="cell-fig-students" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>הקוד של האיור</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># the data file sits in the same folder as the report; here it is in a sibling folder</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>data_file <span class="op">=</span> <span class="st">&quot;../נתונים חלופיים/PISA2025_9countries_students.csv&quot;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># read only the columns we need: the full file has 877 columns</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(data_file, usecols<span class="op">=</span>[<span class="st">&quot;COUNTRY&quot;</span>, <span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;PV1SCIE&quot;</span>, <span class="st">&quot;W_FSTUWT&quot;</span>])</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>by_country <span class="op">=</span> (df.groupby(<span class="st">&quot;COUNTRY&quot;</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                .agg(students<span class="op">=</span>(<span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;size&quot;</span>), schools<span class="op">=</span>(<span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;nunique&quot;</span>))</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                .sort_values(<span class="st">&quot;students&quot;</span>))</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">&quot;#1f77b4&quot;</span> <span class="cf">if</span> c <span class="op">==</span> <span class="st">&quot;Israel&quot;</span> <span class="cf">else</span> <span class="st">&quot;#b0c4de&quot;</span> <span class="cf">for</span> c <span class="kw">in</span> by_country.index]</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>bars <span class="op">=</span> ax.bar(by_country.index, by_country[<span class="st">&quot;students&quot;</span>], color<span class="op">=</span>colors)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ax.bar_label(bars, labels<span class="op">=</span>[<span class="ss">f&quot;</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss"> schools&quot;</span> <span class="cf">for</span> s <span class="kw">in</span> by_country[<span class="st">&quot;schools&quot;</span>]], fontsize<span class="op">=</span><span class="dv">8</span>, padding<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Country&quot;</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Number of students&quot;</span>)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">30</span>)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># the data file sits in the same folder as the report; here it is in a sibling folder</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>data_file <span class="op">=</span> <span class="st">&quot;../נתונים חלופיים/PISA2025_9countries_students.csv&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># read only the columns we need: the full file has 877 columns</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(data_file, usecols<span class="op">=</span>[<span class="st">&quot;COUNTRY&quot;</span>, <span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;PV1SCIE&quot;</span>, <span class="st">&quot;W_FSTUWT&quot;</span>])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>by_country <span class="op">=</span> (df.groupby(<span class="st">&quot;COUNTRY&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                .agg(students<span class="op">=</span>(<span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;size&quot;</span>), schools<span class="op">=</span>(<span class="st">&quot;CNTSCHID&quot;</span>, <span class="st">&quot;nunique&quot;</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                .sort_values(<span class="st">&quot;students&quot;</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">&quot;#1f77b4&quot;</span> <span class="cf">if</span> c <span class="op">==</span> <span class="st">&quot;Israel&quot;</span> <span class="cf">else</span> <span class="st">&quot;#b0c4de&quot;</span> <span class="cf">for</span> c <span class="kw">in</span> by_country.index]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>bars <span class="op">=</span> ax.bar(by_country.index, by_country[<span class="st">&quot;students&quot;</span>], color<span class="op">=</span>colors)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ax.bar_label(bars, labels<span class="op">=</span>[<span class="ss">f&quot;</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss"> schools&quot;</span> <span class="cf">for</span> s <span class="kw">in</span> by_country[<span class="st">&quot;schools&quot;</span>]], fontsize<span class="op">=</span><span class="dv">8</span>, padding<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Country&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Number of students&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-students" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2444,20 +2440,20 @@ R:       `r n`</code></pre>
 <div id="cell-fig-science" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>הקוד של האיור</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> df.groupby(<span class="st">&quot;COUNTRY&quot;</span>)[<span class="st">&quot;PV1SCIE&quot;</span>].median().sort_values().index</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>box <span class="op">=</span> ax.boxplot([df.loc[df[<span class="st">&quot;COUNTRY&quot;</span>] <span class="op">==</span> c, <span class="st">&quot;PV1SCIE&quot;</span>] <span class="cf">for</span> c <span class="kw">in</span> order],</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                 tick_labels<span class="op">=</span>order, patch_artist<span class="op">=</span><span class="va">True</span>, showfliers<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                 medianprops<span class="op">=</span>{<span class="st">&quot;color&quot;</span>: <span class="st">&quot;black&quot;</span>})</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> patch, c <span class="kw">in</span> <span class="bu">zip</span>(box[<span class="st">&quot;boxes&quot;</span>], order):</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    patch.set_facecolor(<span class="st">&quot;#1f77b4&quot;</span> <span class="cf">if</span> c <span class="op">==</span> <span class="st">&quot;Israel&quot;</span> <span class="cf">else</span> <span class="st">&quot;#b0c4de&quot;</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Country&quot;</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Science score (PV1SCIE)&quot;</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">30</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> df.groupby(<span class="st">&quot;COUNTRY&quot;</span>)[<span class="st">&quot;PV1SCIE&quot;</span>].median().sort_values().index</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>box <span class="op">=</span> ax.boxplot([df.loc[df[<span class="st">&quot;COUNTRY&quot;</span>] <span class="op">==</span> c, <span class="st">&quot;PV1SCIE&quot;</span>] <span class="cf">for</span> c <span class="kw">in</span> order],</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                 tick_labels<span class="op">=</span>order, patch_artist<span class="op">=</span><span class="va">True</span>, showfliers<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                 medianprops<span class="op">=</span>{<span class="st">&quot;color&quot;</span>: <span class="st">&quot;black&quot;</span>})</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> patch, c <span class="kw">in</span> <span class="bu">zip</span>(box[<span class="st">&quot;boxes&quot;</span>], order):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    patch.set_facecolor(<span class="st">&quot;#1f77b4&quot;</span> <span class="cf">if</span> c <span class="op">==</span> <span class="st">&quot;Israel&quot;</span> <span class="cf">else</span> <span class="st">&quot;#b0c4de&quot;</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Country&quot;</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Science score (PV1SCIE)&quot;</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-science" class="quarto-float quarto-figure quarto-figure-center anchored">
